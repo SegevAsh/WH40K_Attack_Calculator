@@ -30,58 +30,65 @@ namespace DiceRoller
         /// </summary>
         private void InitializeComponent()
         {
-            this.newUsernameBox = new System.Windows.Forms.TextBox();
-            this.addNewUserButton = new System.Windows.Forms.Button();
-            this.usernameSelectBox = new System.Windows.Forms.ListBox();
-            this.loginButton = new System.Windows.Forms.Button();
+            this.textUserName = new System.Windows.Forms.TextBox();
+            this.buttonAddNewUser = new System.Windows.Forms.Button();
+            this.buttonLogin = new System.Windows.Forms.Button();
+            this.listUsers = new System.Windows.Forms.ListView();
             this.SuspendLayout();
             // 
-            // newUsernameBox
+            // textUserName
             // 
-            this.newUsernameBox.Location = new System.Drawing.Point(2, 3);
-            this.newUsernameBox.Name = "newUsernameBox";
-            this.newUsernameBox.Size = new System.Drawing.Size(197, 27);
-            this.newUsernameBox.TabIndex = 0;
+            this.textUserName.Location = new System.Drawing.Point(3, 3);
+            this.textUserName.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            this.textUserName.Name = "textUserName";
+            this.textUserName.Size = new System.Drawing.Size(294, 30);
+            this.textUserName.TabIndex = 0;
             // 
-            // addNewUserButton
+            // buttonAddNewUser
             // 
-            this.addNewUserButton.Location = new System.Drawing.Point(205, 3);
-            this.addNewUserButton.Name = "addNewUserButton";
-            this.addNewUserButton.Size = new System.Drawing.Size(118, 29);
-            this.addNewUserButton.TabIndex = 1;
-            this.addNewUserButton.Text = "Add new user";
-            this.addNewUserButton.UseVisualStyleBackColor = true;
+            this.buttonAddNewUser.Location = new System.Drawing.Point(122, 44);
+            this.buttonAddNewUser.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            this.buttonAddNewUser.Name = "buttonAddNewUser";
+            this.buttonAddNewUser.Size = new System.Drawing.Size(177, 36);
+            this.buttonAddNewUser.TabIndex = 1;
+            this.buttonAddNewUser.Text = "Add new user";
+            this.buttonAddNewUser.UseVisualStyleBackColor = true;
+            this.buttonAddNewUser.Click += new System.EventHandler(this.buttonAddNewUser_Click);
             // 
-            // usernameSelectBox
+            // buttonLogin
             // 
-            this.usernameSelectBox.FormattingEnabled = true;
-            this.usernameSelectBox.ItemHeight = 20;
-            this.usernameSelectBox.Location = new System.Drawing.Point(59, 38);
-            this.usernameSelectBox.Name = "usernameSelectBox";
-            this.usernameSelectBox.ScrollAlwaysVisible = true;
-            this.usernameSelectBox.Size = new System.Drawing.Size(189, 104);
-            this.usernameSelectBox.TabIndex = 3;
+            this.buttonLogin.Location = new System.Drawing.Point(122, 328);
+            this.buttonLogin.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            this.buttonLogin.Name = "buttonLogin";
+            this.buttonLogin.Size = new System.Drawing.Size(177, 36);
+            this.buttonLogin.TabIndex = 4;
+            this.buttonLogin.Text = "Login";
+            this.buttonLogin.UseVisualStyleBackColor = true;
+            this.buttonLogin.Click += new System.EventHandler(this.buttonLogin_Click);
             // 
-            // loginButton
+            // listUsers
             // 
-            this.loginButton.Location = new System.Drawing.Point(122, 148);
-            this.loginButton.Name = "loginButton";
-            this.loginButton.Size = new System.Drawing.Size(59, 29);
-            this.loginButton.TabIndex = 4;
-            this.loginButton.Text = "Login";
-            this.loginButton.UseVisualStyleBackColor = true;
+            this.listUsers.HideSelection = false;
+            this.listUsers.Location = new System.Drawing.Point(3, 88);
+            this.listUsers.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.listUsers.Name = "listUsers";
+            this.listUsers.Size = new System.Drawing.Size(294, 231);
+            this.listUsers.TabIndex = 5;
+            this.listUsers.UseCompatibleStateImageBehavior = false;
             // 
             // LoginWindow
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 20F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(12F, 25F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(334, 181);
-            this.Controls.Add(this.loginButton);
-            this.Controls.Add(this.usernameSelectBox);
-            this.Controls.Add(this.addNewUserButton);
-            this.Controls.Add(this.newUsernameBox);
+            this.ClientSize = new System.Drawing.Size(312, 381);
+            this.Controls.Add(this.listUsers);
+            this.Controls.Add(this.buttonLogin);
+            this.Controls.Add(this.buttonAddNewUser);
+            this.Controls.Add(this.textUserName);
+            this.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
             this.Name = "LoginWindow";
-            this.Text = "LoginWindow";
+            this.Text = "Login";
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -89,9 +96,9 @@ namespace DiceRoller
 
         #endregion
 
-        private TextBox newUsernameBox;
-        private Button addNewUserButton;
-        private ListBox usernameSelectBox;
-        private Button loginButton;
+        private TextBox textUserName;
+        private Button buttonAddNewUser;
+        private Button buttonLogin;
+        private ListView listUsers;
     }
 }

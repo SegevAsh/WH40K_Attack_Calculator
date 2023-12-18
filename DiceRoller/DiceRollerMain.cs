@@ -14,10 +14,12 @@ namespace DiceRoller
         [STAThread]
         static void Main()
         {
+            RandomNumberGenerator.Initialise();
+            Database.InitialiseDatabase();
+
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
             Application.Run(new MainAttackCalculator());
-            RandomNumberGenerator.Initialise();
         }
     }
 }
