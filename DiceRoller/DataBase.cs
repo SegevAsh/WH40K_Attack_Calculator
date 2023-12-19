@@ -80,5 +80,10 @@ namespace DiceRoller
 
             return users;
         }
+
+        public static void AddGameRecord()
+        {
+
+        }
     }
 }
