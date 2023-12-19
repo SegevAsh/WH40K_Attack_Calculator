@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Windows.Forms;
 
 namespace DiceRoller
 {
@@ -20,7 +21,7 @@ namespace DiceRoller
         //a new buffer of audio is ready to be processed; whenever a new buffer is ready, waveIn is triggered, which triggers any methods that it is later specified to trigger.
         static NAudio.Wave.WaveInEvent waveIn = new NAudio.Wave.WaveInEvent
         {
-            DeviceNumber = 0, // indicates which microphone to use
+            DeviceNumber = 0, // indicates which microphone to use, doesn't matter if it's always 0 even if a user has multiple microphones plugged in to their computer as any one of them can pick up sound for processing.
             WaveFormat = new NAudio.Wave.WaveFormat(rate: 44100, bits: 16, channels: 1), // indicates what format the audio should be recorded in
             BufferMilliseconds = 20 // indicates how long the buffer should be
         };
@@ -64,37 +65,61 @@ namespace DiceRoller
             // the loop will only run if rawData has 8 bytes left to use.
             while (rawData.Length >= 8)
             {
-                // this loop will iterate 8 times, once per byte in rawData to be concatenated
+                // this loop will iterate 8 times, once per byte in rawData to be concatenated. The reason why it loops from 1 to < 9 instead of 0 to < 8 is below.
                 for (int byteCounter = 0; byteCounter < 8; byteCounter++)
                 {
-                    // here the program adds the bytes to num. However, it does this in a weighted manner, the first byte is multi
-                    num += (byteCounter + 1) * Convert.ToInt64(rawData[rawData.Length - 1]);
+                    // here the program adds each individual byte to num. However, it does this by multiplying each byte by 256^byteCounter. This is because each byte should be 8 bits infront of the next byte in order to
+                    //concatenate them together; each byte needs to be 256 times bigger than the last. So, this is achieved by this algorithm.
+                    num += Convert.ToInt64(Math.Pow(256, byteCounter)) * Convert.ToInt64(rawData[rawData.Length - 1]);
+                    // this essentially deletes the last element in rawData; the last byte. It tells the computer to just skip the last 1 element, effectively deleting it.
                     rawData = rawData.Skip(1).ToArray();
                 }
+                // this checks to ensure that num is not 0
                 if (num == 0)
                 {
+                    // and then skips this number if it does equal 0 (continue means go to next iteration; skip the other code.) This is done because in an almost completely silent room, there are many strings of 8 bytes or
+                    //more which are all just 0, which would lead to most random numbers being generated (in a silent room) being 1, because all that happens to num is multiplication and then adding by 1.
                     continue;
                 }
+                // this will cause an integer overflow for almost all values of num (other than 1). The reason an integer overflow is necessary is because, in C#, integer overflows cause a wraparound of the number; essentially,
+                //it goes from being the largest possible number to the smallest possible number. This helps by removing any of the factors (numbers which multiply together to create the original number) of the original num from
+                //the concatenated bytes. This large number here is also prime, meaning it doesn't introduce any new factors of its own. Factors are important here because just later, the number is modded by 6. As well as this,
+                //multiplication by such a large, prime number and then having an integer overflow magnifies any small difference in two lists of concatenated bytes, so even if the sound in the room stays mostly the same, even
+                //in almost complete silence, random numbers can be generated.
                 num = num * 9181531581341931811;
+                // here the number is modded by 6 to make it a number between 0 and 5 inclusive, and 1 is added to it to make it between 1 and 6 inclusive; to make it random.
                 num = (num % 6) + 1;
+                // finally once the number has finished being processed, it can be turned into a regular C# integer, a 32 bit integer, and added to random numbers. It can be placed in a smaller data type because it is now between
+                //1 and 6 inclusive.
                 randomNums.Append(Convert.ToInt32(num));
             }
         }
 
+        // this method provides a random number from the list to any component which requests one.
         public static int RandomNumber()
         {
+            // first it checks if there are any random numbers left to give
             if (randomNums.Length == 0)
             {
+                // if not, then it should fall back on the built-in pseudo-random number generator, because there still needs to be a atleast somewhat random number provided; if no number is provided, the algorithm which needs
+                //one would break.
                 Random rnd = new Random();
-                return rnd.Next(1, 7);
+                // there is no need for an else statement here because the method is exited the moment the return is called, so the below code will not be run if the program gets into this if statement.
+                return 17;
+                //return rnd.Next(1, 7);
             }
+            // if there are random numbers left to give, then take one off the end of randomNums
             int num = randomNums[randomNums.Length - 1];
+            // then delete it from randomNums so it isn't used again
             randomNums = randomNums.Skip(1).ToArray();
+            // and return it to the component which asked for it.
             return num;
         }
 
+        // this method is called every time the DataAvailable event in waveIn is triggered, because it was added to the list of methods which are called upon this event.
         static void WaveIn_DataAvailable(object sender, NAudio.Wave.WaveInEventArgs e)
         {
+            // all the method does is append whatever is in the current buffer (20 milliseconds of audio data) to rawData, so that rawData is eventually filled with half a second of audio data.
             rawData = rawData.Concat(e.Buffer).ToArray();
         }
     }

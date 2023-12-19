@@ -67,7 +67,7 @@ namespace DiceRoller
             int[] results = CalculateAttack(numOfAttacks, ballisticsWeaponsSkill, strength, ap, damage, hitModifier, criticalHit, criticalHitEffect,
                 hitRerollMode, woundModifier, criticalWound, criticalWoundEffect, woundRerollMode, toughness, save, saveModifier, inCover, invulnSave,
                 saveRerollMode, modelWounds, feelNoPain);
-            DisplayResults(results);
+            //DisplayResults(results);
         }
 
         int[] CalculateAttack(int numOfAttacks, int ballisticsWeaponsSkill, int strength,
@@ -76,301 +76,302 @@ namespace DiceRoller
             int woundRerollMode, int toughness, int save, int saveModifier, int inCover,
             int invulnSave, int saveRerollMode, int modelWounds, int feelNoPain)
         {
-            //successfulHitsBox.Text = RandomNumberGenerator.RandomNumber().ToString();
-            int successfulHits = 0;
-            int failedHits = 0;
-            int mortalWounds = 0;
-            int roll = 0;
-            for (int rollCounter = 0; rollCounter < numOfAttacks; rollCounter++)
-            {
-                roll = RandomNumberGenerator.RandomNumber();
-                if (roll >= ballisticsWeaponsSkill - hitModifier)
-                {
-                    successfulHits++;
-                    if (roll >= criticalHit)
-                    {
-                        switch (criticalHitEffect)
-                        {
-                            case 0:
-                                successfulHits++;
-                                break;
-                            case 1:
-                                mortalWounds++;
-                                break;
-                        }
-                    }
-                }
-                else
-                {
-                    switch (hitRerollMode)
-                    {
-                        case 0:
-                            failedHits++;
-                            break;
-                        case 1:
-                            if (roll == 1)
-                            {
-                                roll = RandomNumberGenerator.RandomNumber();
-                                if (roll >= ballisticsWeaponsSkill - hitModifier)
-                                {
-                                    successfulHits++;
-                                    if (roll >= criticalHit)
-                                    {
-                                        switch (criticalHitEffect)
-                                        {
-                                            case 0:
-                                                successfulHits++;
-                                                break;
-                                            case 1:
-                                                mortalWounds++;
-                                                break;
-                                        }
-                                    }
-                                }
-                                else
-                                {
-                                    failedHits++;
-                                }
-                            }
-                            else
-                            {
-                                failedHits++;
-                            }
-                            break;
-                        case 2:
-                            roll = RandomNumberGenerator.RandomNumber();
-                            if (roll >= ballisticsWeaponsSkill - hitModifier)
-                            {
-                                successfulHits++;
-                                if (roll >= criticalHit)
-                                {
-                                    switch (criticalHitEffect)
-                                    {
-                                        case 0:
-                                            successfulHits++;
-                                            break;
-                                        case 1:
-                                            mortalWounds++;
-                                            break;
-                                    }
-                                }
-                            }
-                            else
-                            {
-                                failedHits++;
-                            }
-                            break;
-                    }
-                }
-            }
+            ////successfulHitsBox.Text = RandomNumberGenerator.RandomNumber().ToString();
+            //int successfulHits = 0;
+            //int failedHits = 0;
+            //int mortalWounds = 0;
+            //int roll = 0;
+            //for (int rollCounter = 0; rollCounter < numOfAttacks; rollCounter++)
+            //{
+            //    roll = RandomNumberGenerator.RandomNumber();
+            //    if (roll >= ballisticsWeaponsSkill - hitModifier)
+            //    {
+            //        successfulHits++;
+            //        if (roll >= criticalHit)
+            //        {
+            //            switch (criticalHitEffect)
+            //            {
+            //                case 0:
+            //                    successfulHits++;
+            //                    break;
+            //                case 1:
+            //                    mortalWounds++;
+            //                    break;
+            //            }
+            //        }
+            //    }
+            //    else
+            //    {
+            //        switch (hitRerollMode)
+            //        {
+            //            case 0:
+            //                failedHits++;
+            //                break;
+            //            case 1:
+            //                if (roll == 1)
+            //                {
+            //                    roll = RandomNumberGenerator.RandomNumber();
+            //                    if (roll >= ballisticsWeaponsSkill - hitModifier)
+            //                    {
+            //                        successfulHits++;
+            //                        if (roll >= criticalHit)
+            //                        {
+            //                            switch (criticalHitEffect)
+            //                            {
+            //                                case 0:
+            //                                    successfulHits++;
+            //                                    break;
+            //                                case 1:
+            //                                    mortalWounds++;
+            //                                    break;
+            //                            }
+            //                        }
+            //                    }
+            //                    else
+            //                    {
+            //                        failedHits++;
+            //                    }
+            //                }
+            //                else
+            //                {
+            //                    failedHits++;
+            //                }
+            //                break;
+            //            case 2:
+            //                roll = RandomNumberGenerator.RandomNumber();
+            //                if (roll >= ballisticsWeaponsSkill - hitModifier)
+            //                {
+            //                    successfulHits++;
+            //                    if (roll >= criticalHit)
+            //                    {
+            //                        switch (criticalHitEffect)
+            //                        {
+            //                            case 0:
+            //                                successfulHits++;
+            //                                break;
+            //                            case 1:
+            //                                mortalWounds++;
+            //                                break;
+            //                        }
+            //                    }
+            //                }
+            //                else
+            //                {
+            //                    failedHits++;
+            //                }
+            //                break;
+            //        }
+            //    }
+            //}
 
-            int successfulWounds = 0;
-            int failedWounds = 0;
-            int minWound = 0;
+            //int successfulWounds = 0;
+            //int failedWounds = 0;
+            //int minWound = 0;
 
-            if (toughness > strength * 2)
-            {
-                minWound = 6;
-            }
-            else if (toughness > strength)
-            {
-                minWound = 5;
-            }
-            else if (toughness == strength)
-            {
-                minWound = 4;
-            }
-            else if (toughness * 2 < strength)
-            {
-                minWound = 2;
-            }
-            else if (toughness < strength)
-            {
-                minWound = 3;
-            }
+            //if (toughness > strength * 2)
+            //{
+            //    minWound = 6;
+            //}
+            //else if (toughness > strength)
+            //{
+            //    minWound = 5;
+            //}
+            //else if (toughness == strength)
+            //{
+            //    minWound = 4;
+            //}
+            //else if (toughness * 2 < strength)
+            //{
+            //    minWound = 2;
+            //}
+            //else if (toughness < strength)
+            //{
+            //    minWound = 3;
+            //}
 
-            for (int rollCounter = 0; rollCounter < successfulHits; rollCounter++)
-            {
-                roll = RandomNumberGenerator.RandomNumber();
-                if (roll >= minWound - woundModifier)
-                {
-                    successfulWounds++;
-                    if (roll >= criticalWound)
-                    {
-                        switch (criticalWoundEffect)
-                        {
-                            case 0:
-                                mortalWounds++;
-                                break;
-                        }
-                    }
-                }
-                else
-                {
-                    switch (woundRerollMode)
-                    {
-                        case 0:
-                            failedWounds++;
-                            break;
-                        case 1:
-                            if (roll == 1)
-                            {
-                                roll = RandomNumberGenerator.RandomNumber();
-                                if (roll >= minWound - woundModifier)
-                                {
-                                    successfulWounds++;
-                                    if (roll >= criticalWound)
-                                    {
-                                        switch (criticalWoundEffect)
-                                        {
-                                            case 0:
-                                                mortalWounds++;
-                                                break;
-                                        }
-                                    }
-                                }
-                                else
-                                {
-                                    failedWounds++;
-                                }
-                            }
-                            else
-                            {
-                                failedWounds++;
-                            }
-                            break;
-                        case 2:
-                            roll = RandomNumberGenerator.RandomNumber();
-                            if (roll >= minWound + woundModifier)
-                            {
-                                successfulWounds++;
-                                if (roll >= criticalWound)
-                                {
-                                    switch (criticalWoundEffect)
-                                    {
-                                        case 0:
-                                            mortalWounds++;
-                                            break;
-                                    }
-                                }
-                            }
-                            else
-                            {
-                                failedWounds++;
-                            }
-                            break;
-                    }
-                }
-            }
+            //for (int rollCounter = 0; rollCounter < successfulHits; rollCounter++)
+            //{
+            //    roll = RandomNumberGenerator.RandomNumber();
+            //    if (roll >= minWound - woundModifier)
+            //    {
+            //        successfulWounds++;
+            //        if (roll >= criticalWound)
+            //        {
+            //            switch (criticalWoundEffect)
+            //            {
+            //                case 0:
+            //                    mortalWounds++;
+            //                    break;
+            //            }
+            //        }
+            //    }
+            //    else
+            //    {
+            //        switch (woundRerollMode)
+            //        {
+            //            case 0:
+            //                failedWounds++;
+            //                break;
+            //            case 1:
+            //                if (roll == 1)
+            //                {
+            //                    roll = RandomNumberGenerator.RandomNumber();
+            //                    if (roll >= minWound - woundModifier)
+            //                    {
+            //                        successfulWounds++;
+            //                        if (roll >= criticalWound)
+            //                        {
+            //                            switch (criticalWoundEffect)
+            //                            {
+            //                                case 0:
+            //                                    mortalWounds++;
+            //                                    break;
+            //                            }
+            //                        }
+            //                    }
+            //                    else
+            //                    {
+            //                        failedWounds++;
+            //                    }
+            //                }
+            //                else
+            //                {
+            //                    failedWounds++;
+            //                }
+            //                break;
+            //            case 2:
+            //                roll = RandomNumberGenerator.RandomNumber();
+            //                if (roll >= minWound + woundModifier)
+            //                {
+            //                    successfulWounds++;
+            //                    if (roll >= criticalWound)
+            //                    {
+            //                        switch (criticalWoundEffect)
+            //                        {
+            //                            case 0:
+            //                                mortalWounds++;
+            //                                break;
+            //                        }
+            //                    }
+            //                }
+            //                else
+            //                {
+            //                    failedWounds++;
+            //                }
+            //                break;
+            //        }
+            //    }
+            //}
 
-            int successfulSaves = 0;
-            int failedSaves = 0;
-            int saveToUse = 0;
-            if (invulnSave < save + ap - saveModifier - inCover)
-            {
-                saveToUse = invulnSave;
-            }
-            else
-            {
-                saveToUse = save + ap - saveModifier - inCover;
-            }
-            for (int rollCounter = 0; rollCounter < successfulWounds; rollCounter++)
-            {
-                roll = RandomNumberGenerator.RandomNumber();
-                if (roll >= saveToUse)
-                {
-                    successfulSaves++;
-                }
-                else
-                {
-                    switch (saveRerollMode)
-                    {
-                        case 0:
-                            failedSaves++;
-                            break;
-                        case 1:
-                            if (roll == 1)
-                            {
-                                roll = RandomNumberGenerator.RandomNumber();
-                                if (roll >= saveToUse)
-                                {
-                                    successfulSaves++;
-                                }
-                                else
-                                {
-                                    failedSaves++;
-                                }
-                            }
-                            break;
-                        case 2:
-                            roll = RandomNumberGenerator.RandomNumber();
-                            if (roll >= saveToUse)
-                            {
-                                successfulSaves++;
-                            }
-                            else
-                            {
-                                failedSaves++;
-                            }
-                            break;
-                    }
-                }
-            }
+            //int successfulSaves = 0;
+            //int failedSaves = 0;
+            //int saveToUse = 0;
+            //if (invulnSave < save + ap - saveModifier - inCover)
+            //{
+            //    saveToUse = invulnSave;
+            //}
+            //else
+            //{
+            //    saveToUse = save + ap - saveModifier - inCover;
+            //}
+            //for (int rollCounter = 0; rollCounter < successfulWounds; rollCounter++)
+            //{
+            //    roll = RandomNumberGenerator.RandomNumber();
+            //    if (roll >= saveToUse)
+            //    {
+            //        successfulSaves++;
+            //    }
+            //    else
+            //    {
+            //        switch (saveRerollMode)
+            //        {
+            //            case 0:
+            //                failedSaves++;
+            //                break;
+            //            case 1:
+            //                if (roll == 1)
+            //                {
+            //                    roll = RandomNumberGenerator.RandomNumber();
+            //                    if (roll >= saveToUse)
+            //                    {
+            //                        successfulSaves++;
+            //                    }
+            //                    else
+            //                    {
+            //                        failedSaves++;
+            //                    }
+            //                }
+            //                break;
+            //            case 2:
+            //                roll = RandomNumberGenerator.RandomNumber();
+            //                if (roll >= saveToUse)
+            //                {
+            //                    successfulSaves++;
+            //                }
+            //                else
+            //                {
+            //                    failedSaves++;
+            //                }
+            //                break;
+            //        }
+            //    }
+            //}
 
-            int remainingHealth = modelWounds;
-            int modelsKilled = 0;
-            int remainingDamage = 0;
-            for (int rollCounter = 0; rollCounter < failedSaves; rollCounter++)
-            {
-                for (int damagePointCounter = 0; damagePointCounter < damage; damagePointCounter++)
-                {
-                    roll = RandomNumberGenerator.RandomNumber();
-                    if (roll < feelNoPain)
-                    {
-                        remainingHealth--;
-                    }
+            //int remainingHealth = modelWounds;
+            //int modelsKilled = 0;
+            //int remainingDamage = 0;
+            //for (int rollCounter = 0; rollCounter < failedSaves; rollCounter++)
+            //{
+            //    for (int damagePointCounter = 0; damagePointCounter < damage; damagePointCounter++)
+            //    {
+            //        roll = RandomNumberGenerator.RandomNumber();
+            //        if (roll < feelNoPain)
+            //        {
+            //            remainingHealth--;
+            //        }
 
-                    if (remainingHealth <= 0)
-                    {
-                        modelsKilled++;
-                        remainingHealth = modelWounds;
-                    }
+            //        if (remainingHealth <= 0)
+            //        {
+            //            modelsKilled++;
+            //            remainingHealth = modelWounds;
+            //        }
 
-                    if (rollCounter == failedSaves - 1)
-                    {
-                        remainingDamage = modelWounds - remainingHealth;
-                    }
-                }
-            }
-            for (int mortalWoundCounter = 0; mortalWoundCounter < mortalWounds; mortalWoundCounter++)
-            {
-                roll = RandomNumberGenerator.RandomNumber();
-                if (roll < feelNoPain)
-                {
-                    remainingHealth--;
-                }
+            //        if (rollCounter == failedSaves - 1)
+            //        {
+            //            remainingDamage = modelWounds - remainingHealth;
+            //        }
+            //    }
+            //}
+            //for (int mortalWoundCounter = 0; mortalWoundCounter < mortalWounds; mortalWoundCounter++)
+            //{
+            //    roll = RandomNumberGenerator.RandomNumber();
+            //    if (roll < feelNoPain)
+            //    {
+            //        remainingHealth--;
+            //    }
 
-                if (remainingHealth <= 0)
-                {
-                    modelsKilled++;
-                    remainingHealth = modelWounds;
-                }
+            //    if (remainingHealth <= 0)
+            //    {
+            //        modelsKilled++;
+            //        remainingHealth = modelWounds;
+            //    }
 
-                if (mortalWoundCounter == mortalWounds - 1)
-                {
-                    remainingDamage = modelWounds - remainingHealth;
-                }
-            }
+            //    if (mortalWoundCounter == mortalWounds - 1)
+            //    {
+            //        remainingDamage = modelWounds - remainingHealth;
+            //    }
+            //}
 
             int[] results = new int[0];
-            results.Append(successfulHits);
-            results.Append(failedHits);
-            results.Append(successfulWounds);
-            results.Append(failedWounds);
-            results.Append(successfulSaves);
-            results.Append(failedSaves);
-            results.Append(modelsKilled);
-            results.Append(remainingDamage);
+            //results.Append(successfulHits);
+            //results.Append(failedHits);
+            //results.Append(successfulWounds);
+            //results.Append(failedWounds);
+            //results.Append(successfulSaves);
+            //results.Append(failedSaves);
+            //results.Append(modelsKilled);
+            //results.Append(remainingDamage);
+            successfulHitsBox.Text = RandomNumberGenerator.RandomNumber().ToString();
             return results;
         }
 
