@@ -30,6 +30,8 @@ namespace DiceRoller
         // this method is called as soon as the program begins, to initialise everything in this class.
         public static void Initialise()
         {
+            System.Diagnostics.Debug.Write(waveIn.DeviceNumber);
+
             // here, the method WaveIn_DataAvailable() is added to the list of methods which are called when the DataAvailable event is triggered in waveIn.
             waveIn.DataAvailable += WaveIn_DataAvailable;
             // this makes waveIn begin to record
@@ -39,6 +41,13 @@ namespace DiceRoller
             //triggered, every time it goes past the interval.
             timer.Interval = 500;
             timer.Tick += new EventHandler(StartNewAudioData);
+        }
+
+        // this method is called every time the DataAvailable event in waveIn is triggered, because it was added to the list of methods which are called upon this event.
+        static void WaveIn_DataAvailable(object sender, NAudio.Wave.WaveInEventArgs e)
+        {
+            // all the method does is append whatever is in the current buffer (20 milliseconds of audio data) to rawData, so that rawData is eventually filled with half a second of audio data.
+            rawData = rawData.Concat(e.Buffer).ToArray();
         }
 
         // this method is called every time the Tick event in timer is triggered; every half second.
@@ -105,7 +114,7 @@ namespace DiceRoller
                 //one would break.
                 Random rnd = new Random();
                 // there is no need for an else statement here because the method is exited the moment the return is called, so the below code will not be run if the program gets into this if statement.
-                return 17;
+                return 7;
                 //return rnd.Next(1, 7);
             }
             // if there are random numbers left to give, then take one off the end of randomNums
@@ -114,13 +123,6 @@ namespace DiceRoller
             randomNums = randomNums.Skip(1).ToArray();
             // and return it to the component which asked for it.
             return num;
-        }
-
-        // this method is called every time the DataAvailable event in waveIn is triggered, because it was added to the list of methods which are called upon this event.
-        static void WaveIn_DataAvailable(object sender, NAudio.Wave.WaveInEventArgs e)
-        {
-            // all the method does is append whatever is in the current buffer (20 milliseconds of audio data) to rawData, so that rawData is eventually filled with half a second of audio data.
-            rawData = rawData.Concat(e.Buffer).ToArray();
         }
     }
 }
