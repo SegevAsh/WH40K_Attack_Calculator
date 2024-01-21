@@ -11,12 +11,14 @@ namespace DiceRoller
             InitializeComponent();
         }
 
-        // this method is called whenever the open dice roller button is clicked, because it was added to the list of functions which are called for that event in the GUI code
+        // this method is called whenever the open dice roller button is clicked, because
+        // it was added to the list of functions which are called for that event in the GUI code
         private void openDiceRollerButton_Click(object sender, EventArgs e)
         {
             // this opens a new SimpleDiceRoller window
             Form simpleDiceRoller = new SimpleDiceRoller();
             simpleDiceRoller.Show();
+            System.Diagnostics.Debug.WriteLine("open dice roller button");
         }
 
         // this method is called whenever the open login button is clicked
@@ -24,18 +26,22 @@ namespace DiceRoller
         {
             // this opens are new LoginWindow window
             Form loginWindow = new LoginWindow();
-            loginWindow.Show();
+            loginWindow.Show(); 
+            System.Diagnostics.Debug.WriteLine("open login button");
         }
 
         // when the "Roll the dice!" button is clicked, this function is called.
         private void rollTheDiceButton_Click(object sender, EventArgs e)
         {
-            // initialising variables and setting them to be the values of the corresponding input boxes
-            // the reason for casting to int is because the variables need to be stored as integers as previously explained, but by default the
-            //winforms library stores the number inputs as decimals (not floats, doubles or reals, the data type is named decimal)
+            // initialising variables and setting them to be the values of the corresponding
+            // input boxes the reason for casting to int is because the variables need to be
+            // stored as integers as previously explained, but by default the winforms library
+            // stores the number inputs as decimals (not floats, doubles or reals, the data
+            // type is named decimal)
             int numOfAttacks = Convert.ToInt32(numAttacksBox.Value);
-            // input validation; ensure numOfAttacks is 1 or greater, this could cause issues later in the algorithm otherwise. this is the same reason
-            //for all the other input validation checks.
+            // input validation; ensure numOfAttacks is 1 or greater, this could cause issues
+            // later in the algorithm otherwise. this is the same reason for all the other
+            // input validation checks.
             if (numOfAttacks < 1)
             {
                 numOfAttacks = 1;
@@ -68,8 +74,9 @@ namespace DiceRoller
                 modelWounds = 1;
             }
             int feelNoPain = Convert.ToInt32(feelNoPainBox.Value);
-            // calling the CalculateAttack method with the input information and placing the resulting information into results.
-            //int[] results = CalculateAttack(numOfAttacks, ballisticsWeaponsSkill, strength, ap, damage, hitModifier, criticalHit, criticalHitEffect,
+            // calling the CalculateAttack method with the input information and placing
+            // the resulting information into results. 
+            // int[] results = CalculateAttack(numOfAttacks, ballisticsWeaponsSkill, strength, ap, damage, hitModifier, criticalHit, criticalHitEffect,
             //    hitRerollMode, woundModifier, criticalWound, criticalWoundEffect, woundRerollMode, toughness, save, saveModifier, inCover, invulnSave,
             //    saveRerollMode, modelWounds, feelNoPain);
 
